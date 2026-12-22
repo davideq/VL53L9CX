@@ -412,7 +412,7 @@ int vl53l9_get_frame_async(void *const p_dev, uint8_t *p_buffer, uint16_t size);
 /**
  * @brief Asynchronously acknowledges the reception of a frame
  *
- * This function retrieves the last part of the frame (contaning the DSS and the status line)
+ * This function retrieves the last part of the frame (containing the DSS and the status line)
  * and acknowledges the reception of it.
  *
  * @param p_dev Opaque pointer used for register level operations

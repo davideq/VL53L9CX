@@ -718,7 +718,7 @@ int vl53l9_get_frame(void *const p_dev, uint8_t *p_buffer, uint16_t size)
   ret = vl53l9_read8(p_dev, VL53L9_REGADDR_STANDBY_DSS_MODE((uint16_t)context), &dss_mode);
   CHECK_RET(ret);
 
-  // return error if the requsted size doesn't match the configuration
+  // return error if the requested size doesn't match the configuration
   uint16_t expected_size;
   ret = vl53l9_get_raw_buffer_size(binning, (vl53l9_dss_mode_t)dss_mode, &expected_size);
   CHECK_RET(ret);
@@ -788,7 +788,7 @@ int vl53l9_get_frame_async(void *const p_dev, uint8_t *p_buffer, uint16_t size)
   ret = vl53l9_read8(p_dev, VL53L9_REGADDR_STANDBY_DSS_MODE((uint16_t)context), &dss_mode);
   CHECK_RET(ret);
 
-  // return error if the requsted size doesn't match the configuration
+  // return error if the requested size doesn't match the configuration
   uint16_t expected_size;
   ret = vl53l9_get_raw_buffer_size(binning, (vl53l9_dss_mode_t)dss_mode, &expected_size);
   CHECK_RET(ret);
@@ -840,7 +840,7 @@ int vl53l9_get_frame_async_ack(void *const p_dev, uint8_t *p_buffer, uint16_t si
   ret = vl53l9_read8(p_dev, VL53L9_REGADDR_STANDBY_DSS_MODE((uint16_t)context), &dss_mode);
   CHECK_RET(ret);
 
-  // return error if the requsted size doesn't match the configuration
+  // return error if the requested size doesn't match the configuration
   uint16_t expected_size;
   ret = vl53l9_get_raw_buffer_size(binning, (vl53l9_dss_mode_t)dss_mode, &expected_size);
   CHECK_RET(ret);
@@ -979,7 +979,7 @@ static int _write_cmd(void *const p_dev, _command_t cmd, uint32_t timeout_ms)
   do {
     ret = vl53l9_read8(p_dev, VL53L9_REGADDR_COMMAND, (uint8_t *)&current_cmd);
     CHECK_RET(ret);
-    if (current_cmd == COMMAND_NONE) { // avoid delay if not nessesary
+    if (current_cmd == COMMAND_NONE) { // avoid delay if not necessary
       break;
     }
     (void)vl53l9_wait_ms(p_dev, 1);
